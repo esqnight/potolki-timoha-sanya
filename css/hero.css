@@ -1,0 +1,56 @@
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden}
+.scene,.scene img,.scene:after,canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene{z-index:-3}
+.scene img{opacity:0;transition:opacity .7s;object-position:58% center}
+.scene img.active{opacity:1}
+.scene:after{content:'';background:linear-gradient(90deg,rgba(11,13,16,.94),rgba(11,13,16,.8) 29%,rgba(11,13,16,.35) 77%),linear-gradient(180deg,#0b0d1066,transparent 24%,transparent 68%,#0b0d10a8)}
+canvas{z-index:-1;mix-blend-mode:screen;background:radial-gradient(ellipse 32% 14% at 79% 28%,#ffb23926,transparent)}
+header{border-bottom:1px solid #ffffff21;background:#090a0d26}
+.bar,.brand,.location,.badge,.actions,.base,.gallery,.counter,.scroll{display:flex;align-items:center}
+.bar{min-height:94px;gap:12px}
+.brand{font-size:16px;letter-spacing:.015em;font-weight:700;gap:8px;white-space:nowrap}
+.brand img{margin-right:5px}
+.brand span,.location svg{color:var(--gold)}
+.brand b{font-weight:500;letter-spacing:.08em;font-size:12px}
+.location,.scroll,.badge{font-size:11px;letter-spacing:.105em;font-weight:500}
+.location{margin-inline:auto;gap:9px;color:#e5e6e8}
+.location svg{width:17px}
+i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.center{margin-block:auto;padding-block:60px}
+.badge{width:fit-content;gap:10px;padding:8px 14px;border:1px solid #fbbf2438;border-radius:50px;color:#ffcf61;background:#fbbf240a;margin-bottom:25px}
+.badge i{width:7px;height:7px;box-shadow:0 0 12px #fbbf24}
+h1{max-width:16.5em}
+h1 span{display:block}
+.intro{max-width:553px;margin:21px 0 30px;font-size:clamp(16px,1.3vw,19px);color:#dadde1;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:580px;padding:21px 0;background:linear-gradient(110deg,#ffffff10,#ffffff07);border:1px solid #ffffff25;border-radius:16px;backdrop-filter:blur(16px);box-shadow:0 15px 40px #0001}
+.stats div{padding:0 12px 0 26px;color:#cdd0d6;font-size:14px}
+.stats div+div{border-left:1px solid #ffffff26}
+.stats strong{display:block;font:500 22px/1.25 var(--mono);letter-spacing:-.04em;color:var(--white);margin-bottom:6px}
+.actions{gap:12px;margin-top:27px}
+.actions .btn:first-child{padding-inline:29px}
+.base{justify-content:space-between;padding-bottom:clamp(26px,5vh,64px)}
+.scroll{gap:13px;color:#c5c7cc}
+.scroll svg{transform:rotate(90deg);color:var(--gold)}
+.gallery{gap:10px}
+.prev svg{transform:rotate(180deg)}
+.counter{font:400 13px var(--mono);color:#d8d8d8;gap:13px;margin-right:15px}
+.counter span{color:white}
+.counter div{width:104px;height:2px;background:#ffffff45}
+.counter div:before{content:'';display:block;width:var(--progress,33.33%);height:100%;background:var(--gold);transition:width .4s}
+@media(max-width:1190px){.location{font-size:10px;letter-spacing:.04em}.wrap.bar{width:94%}.brand{font-size:14px}}
+@media(max-width:1020px){.location{display:none}.brand{margin-right:auto}.scene:after{background:linear-gradient(90deg,#0b0d10f0,#0b0d1080),linear-gradient(0deg,#0b0d1080,transparent)}}
+@media(max-height:780px){.center{padding-block:36px}.bar{min-height:78px}.base{padding-bottom:22px}}
+@media(max-width:760px){
+.bar,.wrap.bar{width:90%;min-height:72px;gap:8px}
+.bar .glass,.brand b,.brand span{display:none}
+.brand{gap:4px;font-size:13px}.brand img{width:31px;height:32px}
+.bar .btn{font-size:12px;min-height:38px;padding:9px 12px;gap:5px}.bar svg{width:15px}
+.scene img{object-position:68% 50%}
+.scene:after{background:linear-gradient(180deg,#0b0d1077 0%,#0b0d1038 15%,#0b0d10b8 38%,#0b0d10dc 80%,#0b0d10f0),linear-gradient(90deg,#0b0d1066,transparent)}
+.center{padding:clamp(95px,17svh,200px) 0 32px}
+.badge{font-size:clamp(8px,2.25vw,10px);gap:7px;letter-spacing:.05em;margin-bottom:18px;padding:7px 10px}
+h1 span{display:inline}.intro{font-size:15px;margin:16px 0 22px}
+.stats{padding:16px 0}.stats div{padding:0 4px;text-align:center;font-size:clamp(10px,2.65vw,13px)}.stats strong{font-size:clamp(13px,3.8vw,19px)}
+.actions{display:grid;gap:10px;margin-top:19px}.gallery{gap:7px}.round{width:39px;height:39px}.counter{gap:7px;margin-right:4px;font-size:11px}.counter div{width:45px}.scroll{font-size:9px;gap:5px}
+}
+@media(max-width:375px){.bar svg{display:none}.brand{font-size:11px}.bar .btn{font-size:11px}.stats div{font-size:9px}}
