@@ -7,7 +7,7 @@
 <meta name="description" content="Световые линии, теневой профиль и&nbsp;парящие потолки в&nbsp;Красноярске. Тимоха и&nbsp;Саня. Бесплатный замер и&nbsp;расчёт стоимости монтажа.">
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="assets/mark.svg">
-<link rel="preload" href="assets/images/hero-ceiling.jpg" as="image">
+<link rel="preload" href="assets/images/hero-ceiling-clean.jpg" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -31,37 +31,61 @@
 <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></symbol>
 </svg>
 <main>
-<section class="hero" id="top">
-<div class="scene">
-<img class="active" src="assets/images/hero-ceiling.jpg" alt="Гостиная с&nbsp;тёплой подсветкой по&nbsp;периметру и&nbsp;встроенным треком" fetchpriority="high">
-<img src="assets/images/lines.jpg" alt="Световые линии на&nbsp;потолке кухни" loading="lazy">
-<img src="assets/images/bedroom.jpg" alt="Мягкий свет над скрытым карнизом в&nbsp;спальне" loading="lazy">
-</div>
-<canvas aria-hidden="true"></canvas>
+<section class="hero" data-mode="day" id="top">
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="42" height="40">ТИМОХА И&nbsp;САНЯ <span>•</span> <b>ПОТОЛКИ</b></a>
 <div class="location"><svg aria-hidden="true"><use href="#pin"/></svg> КРАСНОЯРСК <i></i> ВЫЕЗД В&nbsp;ДЕНЬ ОБРАЩЕНИЯ</div>
 <a class="btn glass short" href="https://vk.me/potolki_tomoxa_krasnoyarsk"><svg aria-hidden="true"><use href="#vk"/></svg> Написать в&nbsp;ВК</a>
 <a class="btn short" href="#contacts">Вызвать на&nbsp;замер <svg aria-hidden="true"><use href="#out"/></svg></a>
 </div></header>
-<div class="wrap center">
-<div class="badge"><i></i> 23 ГОДА ОПЫТА НА&nbsp;ДВОИХ <span>•</span> БЕЗ&nbsp;ПОСРЕДНИКОВ</div>
-<h1>Натяжные потолки и&nbsp;световые линии в&nbsp;Красноярске <span>от&nbsp;мастеров своего дела</span></h1>
-<p class="intro">Работаем вдвоём без&nbsp;прорабов и&nbsp;наценок фирм. Монтируем теневой профиль, парящие потолки и&nbsp;трековое освещение чисто и&nbsp;в&nbsp;срок.</p>
+<svg class="sprite" aria-hidden="true">
+<symbol id="day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/></symbol>
+<symbol id="evening" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M12 2v10M6.4 5.3a9 9 0 1 0 11.2 0"/></symbol>
+</svg>
+<div class="wrap showroom">
+<div class="copy">
+<div class="badge">КРАСНОЯРСК <span>•</span> РАБОТАЕМ ВДВОЁМ 23 ГОДА БЕЗ&nbsp;ПОСРЕДНИКОВ</div>
+<h1>Натяжные потолки со&nbsp;световыми линиями и&nbsp;теневым профилем в&nbsp;Красноярске</h1>
+<p class="intro">Монтируем лично вдвоём без&nbsp;прорабов и&nbsp;наценок фирм. Идеальные углы EuroKRAAB, чистый монтаж с&nbsp;пылесосом и&nbsp;точная смета до&nbsp;начала работ.</p>
 <div class="stats">
-<div><strong>ОТ&nbsp;500 ₽/М²</strong>Базовое полотно</div>
+<div><strong>ОТ&nbsp;550 ₽/М²</strong>Полотно</div>
 <div><strong>0 ₽</strong>Выезд и&nbsp;замер</div>
-<div><strong>1–2 ДНЯ</strong>Монтаж под&nbsp;ключ</div>
+<div><strong>1–2 ДНЯ</strong>Под&nbsp;ключ</div>
+</div>
+<div class="switch-label">Выберите сценарий света</div>
+<div class="remote" role="group" aria-label="Сценарии света">
+<button type="button" data-scene="day" aria-pressed="true" title="Световые линии 4000K" aria-label="Световые линии 4000K"><svg aria-hidden="true"><use href="#day"/></svg><span>Световые линии<b>4000K</b></span></button>
+<button type="button" data-scene="evening" aria-pressed="false" title="Вечерний парящий 2700K" aria-label="Вечерний парящий 2700K"><svg aria-hidden="true"><use href="#evening"/></svg><span>Вечерний парящий<b>2700K</b></span></button>
+<button type="button" data-scene="off" aria-pressed="false" title="Выключен Идеальное полотно" aria-label="Выключен Идеальное полотно"><svg aria-hidden="true"><use href="#off"/></svg><span>Выключен<b>Идеальное полотно</b></span></button>
 </div>
 <div class="actions"><a class="btn" href="#estimate"><svg aria-hidden="true"><use href="#calc"/></svg> Рассчитать стоимость</a><a class="btn glass" href="https://vk.me/potolki_tomoxa_krasnoyarsk"><svg aria-hidden="true"><use href="#vk"/></svg> Написать Тимохе и&nbsp;Сане в&nbsp;ВК</a></div>
 </div>
-<div class="wrap base">
-<a class="scroll" href="#estimate"><svg aria-hidden="true"><use href="#arrow"/></svg> ЛИСТАЙТЕ ВНИЗ</a>
-<div class="gallery">
-<div class="counter"><span>01</span><div></div>03</div>
-<button class="round prev" aria-label="Предыдущий интерьер"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-<button class="round next" aria-label="Следующий интерьер"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-</div></div>
+<figure class="frame">
+<div class="photo">
+<img src="assets/images/hero-ceiling-clean.jpg" alt="Матовый потолок с&nbsp;магнитным треком и&nbsp;ломаной линией подсветки по&nbsp;периметру" width="1440" height="809" fetchpriority="high">
+<svg class="lighting" viewBox="0 0 800 449.444" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<path id="edge" d="M74 -10 274 460M441 400 548 108 689 110 764 -8"/>
+<path id="track" d="M348 95 349.5 249M350 354V405M415 420 445 418"/>
+</defs>
+<use class="ambient" href="#edge"/>
+<use class="strip" href="#edge"/>
+<use class="lamps" href="#track"/>
+</svg>
+<canvas aria-hidden="true"></canvas>
+</div>
+<div class="quick" role="group" aria-label="Сценарии света на&nbsp;фото">
+<button type="button" data-scene="day" aria-pressed="true" title="Световые линии 4000K" aria-label="Световые линии 4000K"><svg aria-hidden="true"><use href="#day"/></svg></button>
+<button type="button" data-scene="evening" aria-pressed="false" title="Вечерний парящий 2700K" aria-label="Вечерний парящий 2700K"><svg aria-hidden="true"><use href="#evening"/></svg></button>
+<button type="button" data-scene="off" aria-pressed="false" title="Выключен Идеальное полотно" aria-label="Выключен Идеальное полотно"><svg aria-hidden="true"><use href="#off"/></svg></button>
+</div>
+<figcaption aria-live="polite">
+<span class="mode-number">01 / 03</span>
+<div><strong>Световые линии</strong><span class="mode-price">от&nbsp;2 500 ₽/п.м.</span></div>
+</figcaption>
+</figure>
+</div>
 </section>
 <section class="wrap block" id="estimate">
 <div class="label">01 / КАЛЬКУЛЯТОР</div>

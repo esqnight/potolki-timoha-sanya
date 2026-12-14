@@ -1,41 +1,46 @@
 (() => {
   const hero = document.querySelector('.hero');
-  const photos = [...hero.querySelectorAll('.scene img')];
-  const counter = hero.querySelector('.counter');
-  let index = 0;
-  function show(step) {
-    index = (index + photos.length + step) % photos.length;
-    photos.forEach((photo, i) => {
-      photo.classList.toggle('active', i === index);
-      photo.setAttribute('aria-hidden', i !== index);
-    });
-    counter.querySelector('span').textContent = String(index + 1).padStart(2, '0');
-    counter.style.setProperty('--progress', (index + 1) / photos.length * 100 + '%');
-    counter.setAttribute('aria-label', photos[index].alt);
+  const controls = [...hero.querySelectorAll('button[data-scene]')];
+  const modes = {
+    day: ['01', 'Световые линии', 'от 2 500 ₽/п.м.'],
+    evening: ['02', 'Парящий потолок', 'от 1 350 ₽/м²'],
+    off: ['03', 'Матовое полотно', 'от 550 ₽/м²']
+  };
+
+  function selectScene(mode) {
+    const [number, label, price] = modes[mode];
+    hero.dataset.mode = mode;
+    for (const button of controls) {
+      button.setAttribute('aria-pressed', String(button.dataset.scene === mode));
+    }
+    hero.querySelector('.mode-number').textContent = number + ' / 03';
+    hero.querySelector('figcaption strong').textContent = label;
+    hero.querySelector('.mode-price').textContent = price;
   }
-  hero.querySelector('.prev').onclick = () => show(-1);
-  hero.querySelector('.next').onclick = () => show(1);
-  show(0);
+
+  for (const button of controls) {
+    button.addEventListener('click', () => selectScene(button.dataset.scene));
+  }
 
   if (!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
   const canvas = hero.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  canvas.width = 700;
-  canvas.height = 420;
+  canvas.width = canvas.height = 600;
   function glow(x, y) {
-    ctx.clearRect(0, 0, 700, 420);
-    const light = ctx.createRadialGradient(x, y, 0, x, y, 158);
-    light.addColorStop(0, 'rgba(255,185,77,.14)');
-    light.addColorStop(1, 'rgba(255,175,65,0)');
+    ctx.clearRect(0, 0, 600, 600);
+    const light = ctx.createRadialGradient(x, y, 0, x, y, 205);
+    light.addColorStop(0, 'rgba(255,235,199,.18)');
+    light.addColorStop(1, 'rgba(255,235,199,0)');
     ctx.fillStyle = light;
-    ctx.fillRect(0, 0, 700, 420);
+    ctx.fillRect(0, 0, 600, 600);
   }
-  hero.addEventListener('pointermove', e => {
-    const box = hero.getBoundingClientRect();
-    glow(450 + e.clientX / box.width * 170, 80 + (e.clientY - box.top) / box.height * 75);
+  const frame = hero.querySelector('.frame');
+  frame.addEventListener('pointermove', event => {
+    const box = frame.getBoundingClientRect();
+    glow((event.clientX - box.left) / box.width * 600, (event.clientY - box.top) / box.height * 600);
   });
-  hero.onpointerleave = () => glow(540, 110);
-  glow(540, 110);
+  frame.onpointerleave = () => glow(450, 160);
+  glow(450, 160);
 
   document.querySelectorAll('.tile').forEach(tile => {
     tile.onpointermove = event => {
