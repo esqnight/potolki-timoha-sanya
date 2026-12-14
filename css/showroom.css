@@ -13,57 +13,18 @@ header{border-bottom:var(--line)}
 .location{margin-inline:auto;gap:9px;color:#d5d7dc;font-size:11px;letter-spacing:.08em}
 .location i{width:3px;height:3px;background:var(--gold);border-radius:50%}
 .location svg{width:17px}
-.showroom{display:grid;align-items:center;grid-template-columns:49% 51%;padding-block:clamp(32px,4vw,66px)}
-.copy{align-self:center;max-width:680px;padding-right:clamp(30px,3vw,54px)}
+.showroom{display:grid;align-items:center;grid-template-columns:minmax(0,47fr) minmax(0,53fr);padding-block:clamp(32px,3.5vw,56px)}
+.copy{min-width:0;align-self:center;max-width:690px;padding-right:clamp(30px,3vw,54px)}
 .badge{font-size:clamp(10px,.8vw,12px);font-weight:600;letter-spacing:.095em}
 .badge span{margin:0 6px}
 .hero h1{font-size:clamp(32px,3.3vw,46px);line-height:1.14;letter-spacing:-.025em;margin:21px 0;text-wrap:balance}
 .intro{font-size:clamp(16px,1.22vw,18px);max-width:570px;line-height:1.55;color:#c1c6ce}
-.stats{margin-block:clamp(22px,3.5vh,40px);gap:clamp(20px,2.6vw,42px)}
+.stats{margin-block:clamp(22px,3vh,32px);gap:clamp(20px,2.6vw,42px)}
 .stats div{color:#b0b6bf;font-size:14px}
 .stats div+div{border-left:1px solid #ffffff26;padding-left:clamp(20px,2.6vw,42px)}
 .stats strong{display:block;color:var(--white);font:500 clamp(18px,1.55vw,24px)/1.35 var(--mono);letter-spacing:-.045em;margin-bottom:3px}
-.actions{gap:12px}
+.actions{gap:12px;max-width:600px}
 .actions .btn{flex:auto;padding-inline:12px;font-size:clamp(13px,1.04vw,15px)}
-.comparison{margin:0;min-width:0}
-.curtain{
-  --split:38%;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16 / 10;
-  border-radius:22px;background:#282726;box-shadow:0 22px 55px #0005;
-  user-select:none;-webkit-user-select:none
-}
-.curtain:after{content:'';position:absolute;inset:0;border:1px solid #ffffff36;border-radius:inherit;pointer-events:none}
-.stage,.stage img,.curtain #compare{position:absolute;inset:0;width:100%;height:100%}
-.stage{pointer-events:none}
-.stage img{object-fit:cover}
-.rough{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
-.finished{clip-path:inset(0 0 0 var(--split))}
-.stage span{
-  position:absolute;top:18px;padding:8px 13px;border:1px solid #ffffff38;border-radius:30px;
-  color:white;letter-spacing:.1em;text-transform:uppercase;font-size:11px;font-weight:600;
-  background:#0b0d10ab;backdrop-filter:blur(14px)
-}
-.rough span{left:18px}
-.finished span{right:18px;color:#ffcf60}
-.curtain #compare{
-  opacity:0;margin:0;padding:0;border:0;cursor:ew-resize;touch-action:pan-y;
-  appearance:none;z-index:1;direction:ltr
-}
-#compare::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
-#compare::-moz-range-thumb{width:1px;height:100%;border:0}
-.divider{
-  position:absolute;inset:0 auto 0 var(--split);width:2px;transform:translateX(-50%);
-  background:white;box-shadow:0 0 12px #0005;pointer-events:none
-}
-.divider svg{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;
-  padding:9px;color:#171207;background:var(--gold);border:1px solid #ffe4a3;border-radius:50%;
-  box-shadow:0 4px 20px #0005;stroke-width:2.4;transition:background .2s
-}
-#compare:hover + .divider svg{background:#ffcf60}
-.curtain:focus-within{outline:2px solid var(--gold);outline-offset:4px}
-.comparison figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:13px;color:#a6aab0}
-.comparison figcaption span:first-child{color:#d8dce2}
-.comparison figcaption span:first-child:before{content:'↔';color:var(--gold);margin-right:8px}
 @media(max-width:1180px){
   .actions .btn{gap:6px;padding-inline:7px}
   .location{font-size:10px;letter-spacing:.02em}
